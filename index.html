@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PjBL Kokurikuler - SMP YPU Bandung</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pastel: {
+                            50: '#f4f9f5',
+                            100: '#e3f2e6',
+                            200: '#c7e5ce',
+                            300: '#9ed3aa',
+                            400: '#6eb980',
+                            500: '#4aa060',
+                            600: '#38804a',
+                            700: '#2f663d',
+                            800: '#285133',
+                            900: '#22432c',
+                        },
+                        camp: {
+                            wood: '#8C6D58',
+                            earth: '#5c4535',
+                            sand: '#F4EAD4',
+                            tent: '#E76F51',
+                            night: '#1D3557',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #eaf4ec;
+            background-image: 
+                radial-gradient(#b2d8bb 1.5px, transparent 1.5px),
+                radial-gradient(#b2d8bb 1.5px, #eaf4ec 1.5px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Tent Background Elements */
+        @keyframes floatTent {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(-2deg); }
+        }
+
+        @keyframes pulseCampfire {
+            0%, 100% { opacity: 0.15; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(1.08); }
+        }
+
+        .bg-tent-left {
+            position: fixed;
+            bottom: 4%;
+            left: -15px;
+            opacity: 0.22;
+            z-index: 0;
+            animation: floatTent 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .bg-tent-right {
+            position: fixed;
+            top: 12%;
+            right: -20px;
+            opacity: 0.22;
+            z-index: 0;
+            animation: floatTent 8s ease-in-out infinite 1s;
+            pointer-events: none;
+        }
+
+        .bg-campfire-glow {
+            position: fixed;
+            bottom: -60px;
+            right: 8%;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(231,111,81,0.35) 0%, rgba(255,255,255,0) 70%);
+            animation: pulseCampfire 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .camp-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border: 2px solid #c3e2ca;
+        }
+
+        /* Group Theme Color Styles */
+        .group-arunika { background: linear-gradient(135deg, #FF9F1C, #FFBF69); color: #fff; }
+        .group-bramanta { background: linear-gradient(135deg, #2B2D42, #8D99AE); color: #fff; }
+        .group-cakravarti { background: linear-gradient(135deg, #2A9D8F, #70C1B3); color: #fff; }
+        .group-dirandra { background: linear-gradient(135deg, #E76F51, #F4A261); color: #fff; }
+        .group-elysia { background: linear-gradient(135deg, #9B5DE5, #F15BB5); color: #fff; }
+        .group-falana { background: linear-gradient(135deg, #457B9D, #A8DADC); color: #1D3557; }
+        .group-ghananta { background: linear-gradient(135deg, #52796F, #84A98C); color: #fff; }
+        .group-hiranya { background: linear-gradient(135deg, #D4A373, #FAEDCD); color: #4A3B32; }
+        .group-indivar { background: linear-gradient(135deg, #3A5A40, #588157); color: #fff; }
+
+        .group-border-arunika { border-color: #FF9F1C; }
+        .group-border-bramanta { border-color: #2B2D42; }
+        .group-border-cakravarti { border-color: #2A9D8F; }
+        .group-border-dirandra { border-color: #E76F51; }
+        .group-border-elysia { border-color: #9B5DE5; }
+        .group-border-falana { border-color: #457B9D; }
+        .group-border-ghananta { border-color: #52796F; }
+        .group-border-hiranya { border-color: #D4A373; }
+        .group-border-indivar { border-color: #3A5A40; }
+
+        @keyframes campfireBob {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(1deg); }
+        }
+
+        .animate-camp {
+            animation: campfireBob 4s ease-in-out infinite;
+        }
+
+        /* Canvas Captcha Styling */
+        #captchaCanvas {
+            background-color: #f1f8f3;
+            border-radius: 0.75rem;
+            border: 2px dashed #9ed3aa;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased py-6 px-4 flex flex-col justify-between">
+
+    <!-- Floating Animated Background Tents & Camp Glow -->
+    <div class="bg-tent-left text-pastel-700">
+        <svg width="200" height="200" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3L2 20h20L12 3zm0 4.5l6.5 10.5h-13L12 7.5zM12 11l-3.5 5.5h7L12 11z"/>
+        </svg>
+    </div>
+    <div class="bg-tent-right text-pastel-700">
+        <svg width="240" height="240" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3L2 20h20L12 3zm0 4.5l6.5 10.5h-13L12 7.5z"/>
+        </svg>
+    </div>
+    <div class="bg-campfire-glow"></div>
+
+    <div class="max-w-3xl mx-auto w-full relative z-10">
+
+        <!-- Top Header Navigation & Logo -->
+        <header class="text-center mb-6">
+            <div class="inline-flex items-center justify-center p-3 bg-white rounded-3xl shadow-md border-2 border-pastel-200 mb-3 relative group">
+                <div class="absolute -top-2 -left-2 bg-camp-wood text-white p-1 px-2.5 rounded-full text-xs font-bold shadow-sm">
+                    <i class="fa-solid fa-campground"></i> Camp YPU
+                </div>
+                <img id="schoolLogo" 
+                     src="https://i.ibb.co.com/8gMSjY4F/IMG-20251203-114653.png" 
+                     alt="Logo SMP YPU Bandung" 
+                     class="h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                     onerror="this.onerror=null; this.src='https://placehold.co/120x120/4aa060/ffffff?text=SMP+YPU';" />
+            </div>
+
+            <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-pastel-900 tracking-tight flex items-center justify-center gap-2">
+                <span>SMP YPU BANDUNG</span>
+            </h1>
+            <div class="inline-block bg-pastel-200 text-pastel-800 font-bold px-4 py-1 rounded-full text-xs sm:text-sm mt-1 shadow-sm border border-pastel-300">
+                ⛺ Pembagian Kelompok: Character and Leadership Building Camp
+            </div>
+        </header>
+
+        <!-- Locked / Countdown Notice Screen (Shown before Aug 21, 2026 08:00 WIB) -->
+        <div id="lockNotice" class="hidden camp-card rounded-3xl p-6 sm:p-8 shadow-xl text-center space-y-5 border-2 border-amber-300 bg-amber-50/90">
+            <div class="w-16 h-16 mx-auto rounded-full bg-amber-500/20 text-amber-700 flex items-center justify-center text-3xl animate-bounce">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <div>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-amber-900">Pengumuman Belum Dibuka</h2>
+                <p class="text-xs sm:text-sm text-amber-800 mt-1">
+                    Hasil pembagian kelompok akan dapat diakses pada <strong>21 Agustus 2026 pukul 08.00 WIB</strong>.
+                </p>
+            </div>
+
+            <!-- Countdown Timer Display -->
+            <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto pt-2">
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-amber-200">
+                    <span id="cdDays" class="block font-display font-black text-xl sm:text-2xl text-amber-800">00</span>
+                    <span class="text-[10px] uppercase font-bold text-slate-500">Hari</span>
+                </div>
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-amber-200">
+                    <span id="cdHours" class="block font-display font-black text-xl sm:text-2xl text-amber-800">00</span>
+                    <span class="text-[10px] uppercase font-bold text-slate-500">Jam</span>
+                </div>
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-amber-200">
+                    <span id="cdMinutes" class="block font-display font-black text-xl sm:text-2xl text-amber-800">00</span>
+                    <span class="text-[10px] uppercase font-bold text-slate-500">Menit</span>
+                </div>
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-amber-200">
+                    <span id="cdSeconds" class="block font-display font-black text-xl sm:text-2xl text-amber-800">00</span>
+                    <span class="text-[10px] uppercase font-bold text-slate-500">Detik</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Search Content -->
+        <main id="mainSearchArea" class="block space-y-6">
+            
+            <!-- Form Card -->
+            <div class="camp-card rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                <!-- Decorative Camp Graphic elements -->
+                <div class="absolute -top-6 -right-6 text-pastel-200 opacity-40 pointer-events-none">
+                    <i class="fa-solid fa-tree text-8xl"></i>
+                </div>
+                <div class="absolute -bottom-8 -left-6 text-pastel-200 opacity-40 pointer-events-none">
+                    <i class="fa-solid fa-mountain text-8xl"></i>
+                </div>
+
+                <div class="relative z-10">
+                    <div class="mb-5 text-center">
+                        <span id="statusBadge" class="inline-block bg-emerald-100 text-emerald-800 font-bold px-3 py-1 rounded-full text-xs mb-2">
+                            <i class="fa-solid fa-lock-open mr-1"></i> Pengumuman Telah Dibuka
+                        </span>
+                        <h2 class="font-display font-bold text-xl text-pastel-900">Periksa Posisi Kelompokmu!</h2>
+                        <p class="text-sm text-slate-600">Masukkan nomor NISN siswa untuk menampilkan detail kelompok perkemahan.</p>
+                    </div>
+
+                    <form id="nisnForm" onsubmit="handleSearch(event)" class="space-y-5">
+                        <!-- NISN Input Field -->
+                        <div>
+                            <label for="nisn" class="block text-xs font-extrabold uppercase tracking-wider text-pastel-800 mb-2">
+                                NISN
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-pastel-600">
+                                    <i class="fa-solid fa-id-card"></i>
+                                </div>
+                                <input type="text" 
+                                       id="nisn" 
+                                       name="nisn" 
+                                       required 
+                                       placeholder="NISN" 
+                                       maxlength="12"
+                                       class="w-full pl-10 pr-4 py-3 bg-white border-2 border-pastel-300 rounded-2xl focus:ring-4 focus:ring-pastel-200 focus:border-pastel-500 font-semibold text-slate-800 placeholder-slate-400 outline-none transition-all shadow-sm">
+                            </div>
+                        </div>
+
+                        <!-- Gemini Style Dynamic Captcha Field -->
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase tracking-wider text-pastel-800 mb-2">
+                                Captcha Keamanan
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                                <div class="sm:col-span-6 flex items-center gap-2">
+                                    <canvas id="captchaCanvas" width="160" height="48" title="Klik untuk mengacak ulang captcha"></canvas>
+                                    <button type="button" 
+                                            onclick="generateCaptcha()" 
+                                            class="p-3 bg-pastel-100 text-pastel-700 hover:bg-pastel-200 rounded-xl border border-pastel-300 transition-colors shadow-sm"
+                                            title="Acak Ulang Captcha">
+                                        <i class="fa-solid fa-arrows-rotate"></i>
+                                    </button>
+                                </div>
+                                <div class="sm:col-span-6">
+                                    <input type="text" 
+                                           id="captchaInput" 
+                                           required 
+                                           placeholder="Masukkan Captcha" 
+                                           autocomplete="off"
+                                           class="w-full px-4 py-3 bg-white border-2 border-pastel-300 rounded-2xl focus:ring-4 focus:ring-pastel-200 focus:border-pastel-500 font-semibold text-slate-800 placeholder-slate-400 outline-none transition-all shadow-sm">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Error Banner -->
+                        <div id="errorBox" class="hidden bg-rose-50 border-2 border-rose-200 text-rose-700 p-3.5 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 animate-shake">
+                            <i class="fa-solid fa-circle-exclamation text-rose-500 text-base"></i>
+                            <span id="errorMessage">Data NISN atau Captcha tidak sesuai.</span>
+                        </div>
+
+                        <!-- Search Button (Must be Green) -->
+                        <button type="submit" 
+                                class="w-full py-4 px-6 bg-pastel-600 hover:bg-pastel-700 active:bg-pastel-800 text-white font-display font-bold text-base rounded-2xl shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center gap-2 transform active:scale-[0.99]">
+                            <i class="fa-solid fa-campground"></i>
+                            <span>Cari Nomor Peserta</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Search Result Card -->
+            <div id="resultContainer" class="hidden">
+                <div id="resultCard" class="camp-card rounded-3xl p-6 sm:p-8 shadow-2xl border-4 transition-all duration-300 relative overflow-hidden">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-200/80 pb-4 mb-5 gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Hasil Pencarian Peserta</span>
+                            <h3 id="resNama" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">Nama Siswa</h3>
+                        </div>
+                        <div id="resBadge" class="px-4 py-2 rounded-2xl font-display font-extrabold text-sm sm:text-base shadow-md">
+                            Kelompok
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-white/80 p-3.5 rounded-2xl border border-slate-200">
+                            <div class="text-xs font-bold text-slate-400 uppercase">NISN</div>
+                            <div id="resNisn" class="font-bold text-slate-800 text-base">0000000000</div>
+                        </div>
+                        <div class="bg-white/80 p-3.5 rounded-2xl border border-slate-200">
+                            <div class="text-xs font-bold text-slate-400 uppercase">Kelas</div>
+                            <div id="resKelas" class="font-bold text-slate-800 text-base">VII-A</div>
+                        </div>
+                        <div class="bg-white/80 p-3.5 rounded-2xl border border-slate-200">
+                            <div class="text-xs font-bold text-slate-400 uppercase">Status</div>
+                            <div class="font-bold text-emerald-600 text-base flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check"></i> Terdaftar
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Member List in Same Group -->
+                    <div class="bg-white/90 rounded-2xl p-4 border border-slate-200">
+                        <div class="text-xs font-extrabold uppercase text-slate-500 mb-2 flex items-center justify-between">
+                            <span><i class="fa-solid fa-users text-pastel-600 mr-1"></i> Rekan Se-Kelompok (<span id="sameGroupCount">0</span> Siswa)</span>
+                        </div>
+                        <div id="sameGroupList" class="max-h-36 overflow-y-auto pr-1 space-y-1.5 text-xs sm:text-sm">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Motivational Camp Quote -->
+            <div class="bg-gradient-to-r from-camp-wood via-amber-800 to-camp-earth text-white rounded-3xl p-6 shadow-xl relative overflow-hidden border-2 border-amber-900/30">
+                <div class="absolute -right-4 -bottom-4 opacity-10 text-9xl">
+                    <i class="fa-solid fa-fire-flame-curved"></i>
+                </div>
+                <div class="relative z-10 flex flex-col sm:flex-row items-center gap-5">
+                    <div class="w-16 h-16 rounded-2xl bg-amber-600/50 flex items-center justify-center text-3xl flex-shrink-0 animate-camp border border-amber-400/30">
+                        🔥
+                    </div>
+                    <div class="text-center sm:text-left">
+                        <h4 class="font-display font-extrabold text-lg text-amber-200 mb-1">
+                            Pesan Semangat Camp!
+                        </h4>
+                        <p class="text-xs sm:text-sm text-amber-100 leading-relaxed">
+                            "Jadikan kegiatan <b>Character and Leadership Building Camp</b> SMP YPU Bandung ini sebagai sarana menempa karakter mulia, jiwa kepemimpinan, kedisiplinan, serta rasa kebersamaan sejati. Tetap antusias, kompak, dan berikan kemampuan terbaikmu dalam setiap tantangan!"
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-8 text-center text-xs text-pastel-700 font-semibold space-y-1">
+            <p>© 2026 SMP YPU Bandung - Panitia Character and Leadership Building Camp</p>
+            <p class="text-slate-500 font-normal">Dibuat untuk kelancaran kegiatan PjBL Siswa/i SMP YPU Bandung</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Database Siswa SMP YPU Bandung
+        const studentDatabase = [
+            { nisn: "0136811241", nama: "Abiyan Akbar Caisar Nurfattah", kelas: "VII-B", kelompok: "Cakravarti 1" },
+            { nisn: "0125466311", nama: "Adi Wistara", kelas: "VIII-A", kelompok: "Arunika 1" },
+            { nisn: "3133096037", nama: "Aditya Asmawi Yana", kelas: "VIII-A", kelompok: "Ghananta 1" },
+            { nisn: "0114995116", nama: "Aditya Saputra", kelas: "IX-A", kelompok: "Bramanta 1" },
+            { nisn: "3127362455", nama: "Ahmad Maulana", kelas: "VII-A", kelompok: "Bramanta 1" },
+            { nisn: "3135478631", nama: "Aira Putri Maharani", kelas: "VII-A", kelompok: "Indivar 2" },
+            { nisn: "0143620940", nama: "Aisha Hanes Afitdaeni", kelas: "VII-B", kelompok: "Arunika 2" },
+            { nisn: "0119728730", nama: "Albiansyah Hidayat", kelas: "IX-A", kelompok: "Falana 1" },
+            { nisn: "0132495809", nama: "Aliya Febriyanti", kelas: "VIII-A", kelompok: "Elysia 2" },
+            { nisn: "0112155652", nama: "Alsya Nazma Novita", kelas: "IX-B", kelompok: "Cakravarti 2" },
+            { nisn: "3138286769", nama: "Angelica Putri", kelas: "VII-A", kelompok: "Bramanta 2" },
+            { nisn: "0123887901", nama: "Anisa Putri Fauziah", kelas: "IX-B", kelompok: "Arunika 2" },
+            { nisn: "3137489511", nama: "Annisa Safaria Nur Jannah", kelas: "VII-B", kelompok: "Ghananta 2" },
+            { nisn: "3141045838", nama: "Apriliani", kelas: "VII-A", kelompok: "Indivar 2" },
+            { nisn: "0145166440", nama: "Aqila Maharani", kelas: "VII-B", kelompok: "Dirandra 2" },
+            { nisn: "0131559708", nama: "Aqilla Putri Oktavia", kelas: "VII-B", kelompok: "Elysia 2" },
+            { nisn: "3135596916", nama: "Aqiysya Bilqis Nur Agnetta", kelas: "VII-B", kelompok: "Bramanta 2" },
+            { nisn: "0132918381", nama: "Ardan Fauzy Pratama", kelas: "VII-B", kelompok: "Arunika 1" },
+            { nisn: "0121169140", nama: "Arif Aditya Latif", kelas: "IX-B", kelompok: "Ghananta 1" },
+            { nisn: "3128906202", nama: "Arina Rahmawati", kelas: "IX-A", kelompok: "Ghananta 2" },
+            { nisn: "0112612575", nama: "Arya Nugraha", kelas: "IX-B", kelompok: "Elysia 1" },
+            { nisn: "0112002141", nama: "Aryanti Dwi Anggraeni", kelas: "IX-A", kelompok: "Arunika 2" },
+            { nisn: "3131852458", nama: "Aska", kelas: "VII-B", kelompok: "Elysia 1" },
+            { nisn: "0158800726", nama: "Asri Tri Wahyuni", kelas: "VII-B", kelompok: "Ghananta 2" },
+            { nisn: "3131859788", nama: "Ayu Aulia Shinta", kelas: "VIII-A", kelompok: "Dirandra 2" },
+            { nisn: "0159096713", nama: "Azahra Tri Lestari", kelas: "VII-A", kelompok: "Hiranya 2" },
+            { nisn: "0136214394", nama: "Azda Ananda Khoerunnisa", kelas: "VII-A", kelompok: "Cakravarti 2" },
+            { nisn: "0138600073", nama: "Azka Aldric Wiguna", kelas: "VII-A", kelompok: "Hiranya 1" },
+            { nisn: "0111637228", nama: "Berlian Bushaynah Putri Kurman", kelas: "IX-B", kelompok: "Bramanta 2" },
+            { nisn: "0133620098", nama: "Brayen Aditya Pratama", kelas: "VIII-A", kelompok: "Falana 1" },
+            { nisn: "0113857984", nama: "Cahaya Ananda Tri Evita", kelas: "IX-B", kelompok: "Ghananta 2" },
+            { nisn: "3136675907", nama: "Defa Raffiandra Ginanjar", kelas: "VII-A", kelompok: "Dirandra 1" },
+            { nisn: "0115264441", nama: "Delia Nur Azizah", kelas: "IX-B", kelompok: "Dirandra 2" },
+            { nisn: "0118095315", nama: "Destri Zaumi Ananda", kelas: "IX-A", kelompok: "Elysia 2" },
+            { nisn: "3116846258", nama: "Dexel Gabriel", kelas: "VIII-A", kelompok: "Hiranya 1" },
+            { nisn: "3125473926", nama: "Dezhar Zhibral Idris", kelas: "VIII-A", kelompok: "Bramanta 1" },
+            { nisn: "3137592830", nama: "Dhika Pratama", kelas: "VII-A", kelompok: "Cakravarti 1" },
+            { nisn: "0115274757", nama: "Didan Khoirul Ramadhan", kelas: "IX-B", kelompok: "Dirandra 1" },
+            { nisn: "0123192390", nama: "Dika Arjun Saputra", kelas: "IX-A", kelompok: "Elysia 1" },
+            { nisn: "0123456789", nama: "Dika Hermawan", kelas: "VII-B", kelompok: "Bramanta 1" },
+            { nisn: "3125116540", nama: "Elang Surya Prasetya", kelas: "VIII-A", kelompok: "Cakravarti 1" },
+            { nisn: "3132949617", nama: "Fanny Anggraeny", kelas: "VIII-A", kelompok: "Falana 2" },
+            { nisn: "0137312064", nama: "Farid Alfa Rizky", kelas: "VII-A", kelompok: "Falana 1" },
+            { nisn: "3136271475", nama: "Fatir Muhammad Azka", kelas: "VII-A", kelompok: "Indivar 1" },
+            { nisn: "3132407335", nama: "Fauzan Ciryll Ibrahim", kelas: "VIII-A", kelompok: "Elysia 1" },
+            { nisn: "0123538313", nama: "Fawaz Ghaly Mughist Mukhlis", kelas: "IX-B", kelompok: "Indivar 1" },
+            { nisn: "0125394094", nama: "Felice Andini Gumilar", kelas: "VIII-A", kelompok: "Bramanta 2" },
+            { nisn: "0133043995", nama: "Fika Friciliani", kelas: "VIII-A", kelompok: "Hiranya 2" },
+            { nisn: "3137605649", nama: "Gabriel Catur Purnama", kelas: "VII-A", kelompok: "Arunika 1" },
+            { nisn: "0114900706", nama: "Ibams Arsyalo", kelas: "IX-B", kelompok: "Falana 1" },
+            { nisn: "0118289347", nama: "Ilyas Zaki", kelas: "IX-A", kelompok: "Dirandra 1" },
+            { nisn: "0124010765", nama: "Intan Kharisma", kelas: "VII-B", kelompok: "Elysia 2" },
+            { nisn: "3121385931", nama: "Ismail Dwi Andhika", kelas: "VIII-A", kelompok: "Indivar 1" },
+            { nisn: "0114517000", nama: "Johan Permana", kelas: "IX-B", kelompok: "Indivar 1" },
+            { nisn: "3132669507", nama: "Kania Aiysah", kelas: "IX-B", kelompok: "Hiranya 2" },
+            { nisn: "0157242889", nama: "Kanzza Dwi Lestari", kelas: "VII-A", kelompok: "Arunika 2" },
+            { nisn: "0115949335", nama: "Kartika Susandi", kelas: "IX-B", kelompok: "Indivar 2" },
+            { nisn: "0117628467", nama: "Keyla Amora Reppie", kelas: "IX-A", kelompok: "Falana 2" },
+            { nisn: "0134674504", nama: "Khoerul Fahry Bashary", kelas: "VII-B", kelompok: "Ghananta 1" },
+            { nisn: "0125320779", nama: "Mei Syah Nugrah Amelia", kelas: "VIII-A", kelompok: "Arunika 2" },
+            { nisn: "0112416852", nama: "Milzan Ibrahim Movic", kelas: "IX-A", kelompok: "Arunika 1" },
+            { nisn: "0127258464", nama: "Mira Nurfadilah", kelas: "IX-A", kelompok: "Dirandra 2" },
+            { nisn: "0111459270", nama: "Muhamad Farhan Algivari", kelas: "VIII-A", kelompok: "Dirandra 1" },
+            { nisn: "3123969901", nama: "Muhamad Najran Saputra", kelas: "VIII-A", kelompok: "Indivar 1" },
+            { nisn: "0128612635", nama: "Muhamad Najrin Saputra", kelas: "VIII-A", kelompok: "Dirandra 1" },
+            { nisn: "0116530599", nama: "Muhamad Noval Ardian", kelas: "IX-B", kelompok: "Hiranya 1" },
+            { nisn: "3101509727", nama: "Muhammad Arya Duta Wijaya", kelas: "IX-A", kelompok: "Bramanta 1" },
+            { nisn: "3137506205", nama: "Muhammad Bilal Maulana", kelas: "VII-B", kelompok: "Hiranya 1" },
+            { nisn: "0113088822", nama: "Muhammad Dandi", kelas: "IX-A", kelompok: "Cakravarti 1" },
+            { nisn: "0138481669", nama: "Muhammad Iqbal Nur Hafizh", kelas: "VII-B", kelompok: "Dirandra 1" },
+            { nisn: "0137186666", nama: "Nakeila Syakirah Zahra", kelas: "VII-A", kelompok: "Hiranya 2" },
+            { nisn: "0111806151", nama: "Nasya Nur Afni", kelas: "IX-A", kelompok: "Elysia 2" },
+            { nisn: "0114722645", nama: "Naurra Fadhilla Idris", kelas: "IX-A", kelompok: "Indivar 2" },
+            { nisn: "3103510872", nama: "Naysyira Nurhadiani", kelas: "IX-B", kelompok: "Bramanta 2" },
+            { nisn: "3114964107", nama: "Nicholas Novicky Sandy", kelas: "IX-A", kelompok: "Hiranya 1" },
+            { nisn: "0119267611", nama: "Nizam Muhamad Rozak Fadilah", kelas: "IX-B", kelompok: "Cakravarti 1" },
+            { nisn: "0123175730", nama: "Novandra Raihan Putra", kelas: "VIII-A", kelompok: "Hiranya 1" },
+            { nisn: "0118034774", nama: "Novia Angelia", kelas: "IX-B", kelompok: "Ghananta 2" },
+            { nisn: "0101987551", nama: "Nurhalimah", kelas: "IX-A", kelompok: "Dirandra 2" },
+            { nisn: "0136673432", nama: "Prama Pramuadji Sidik", kelas: "VII-B", kelompok: "Falana 1" },
+            { nisn: "0116790973", nama: "Princess Anindya Purnama", kelas: "IX-B", kelompok: "Cakravarti 2" },
+            { nisn: "0137397437", nama: "Putri Suci Lestari", kelas: "VII-A", kelompok: "Falana 2" },
+            { nisn: "0145993897", nama: "Rani Aprilyanti", kelas: "VII-A", kelompok: "Cakravarti 2" },
+            { nisn: "0114810756", nama: "Rava Aprilian", kelas: "VIII-A", kelompok: "Falana 1" },
+            { nisn: "3132295076", nama: "Rayyan Ziqri", kelas: "VII-B", kelompok: "Bramanta 1" },
+            { nisn: "3131560963", nama: "Reski Ditiya Putra", kelas: "VII-A", kelompok: "Arunika 1" },
+            { nisn: "0147641986", nama: "Reva Lestari", kelas: "VII-B", kelompok: "Dirandra 2" },
+            { nisn: "0124265851", nama: "Rifqy Rivanka Faisal", kelas: "IX-A", kelompok: "Arunika 1" },
+            { nisn: "3124013751", nama: "Rivaldhy Ramadhan Putra", kelas: "VIII-A", kelompok: "Elysia 1" },
+            { nisn: "3129186425", nama: "Rizha Putra Pratama", kelas: "VIII-A", kelompok: "Ghananta 1" },
+            { nisn: "0152478643", nama: "Rizqiya Azila Putri", kelas: "VII-B", kelompok: "Cakravarti 2" },
+            { nisn: "0124002871", nama: "Rizqy Avrilian Nugraha", kelas: "IX-A", kelompok: "Ghananta 1" },
+            { nisn: "3121091176", nama: "Roro Defara Rohmania Hasyari", kelas: "VIII-A", kelompok: "Cakravarti 2" },
+            { nisn: "0143171413", nama: "Rustandi Dzulkarnaen", kelas: "VII-B", kelompok: "Indivar 1" },
+            { nisn: "0112890554", nama: "Safa Mutiara Safira", kelas: "IX-B", kelompok: "Falana 2" },
+            { nisn: "0102614101", nama: "Safa Putri Maharani", kelas: "IX-A", kelompok: "Hiranya 2" },
+            { nisn: "3122533819", nama: "Safengi Listiana Suhada", kelas: "VIII-A", kelompok: "Ghananta 2" },
+            { nisn: "0113051255", nama: "Salsabila Azahra", kelas: "IX-B", kelompok: "Elysia 2" },
+            { nisn: "0142979667", nama: "Satria Ramadhani", kelas: "VII-A", kelompok: "Elysia 1" },
+            { nisn: "0115628758", nama: "Sintia Septiani", kelas: "IX-B", kelompok: "Arunika 2" },
+            { nisn: "0116598890", nama: "Siti Nurlela", kelas: "VIII-A", kelompok: "Indivar 2" },
+            { nisn: "0114020693", nama: "Suci Fatharani Putri", kelas: "IX-A", kelompok: "Bramanta 2" },
+            { nisn: "0148338065", nama: "Sultan November Anugrah Putra", kelas: "VII-A", kelompok: "Ghananta 1" },
+            { nisn: "3133503952", nama: "Syaqilah Roffi Yulianti", kelas: "VII-A", kelompok: "Falana 2" },
+            { nisn: "0117248663", nama: "Vera Indah Lestari", kelas: "IX-A", kelompok: "Hiranya 2" },
+            { nisn: "0111012417", nama: "Violina Angel", kelas: "IX-B", kelompok: "Falana 2" }
+        ];
+
+        // Target Release Date: 21 August 2026, 08:00:00 WIB (UTC+7)
+        const RELEASE_DATE = new Date("2026-08-21T08:00:00+07:00");
+        let bypassLock = false;
+        let currentCaptcha = "";
+
+        // Check if access is currently allowed or locked
+        function checkScheduleAccess() {
+            const now = new Date();
+            const timeDiff = RELEASE_DATE - now;
+
+            const lockNotice = document.getElementById("lockNotice");
+            const mainSearchArea = document.getElementById("mainSearchArea");
+
+            if (timeDiff > 0 && !bypassLock) {
+                // Show countdown screen & hide search area
+                lockNotice.classList.remove("hidden");
+                mainSearchArea.classList.add("hidden");
+
+                // Calculate remaining time
+                const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+
+                document.getElementById("cdDays").innerText = String(days).padStart(2, '0');
+                document.getElementById("cdHours").innerText = String(hours).padStart(2, '0');
+                document.getElementById("cdMinutes").innerText = String(minutes).padStart(2, '0');
+                document.getElementById("cdSeconds").innerText = String(seconds).padStart(2, '0');
+            } else {
+                // Unlock search area
+                lockNotice.classList.add("hidden");
+                mainSearchArea.classList.remove("hidden");
+            }
+        }
+
+        // Toggle bypass lock for preview/testing by committee
+        function toggleBypassLock() {
+            bypassLock = !bypassLock;
+            checkScheduleAccess();
+            if (bypassLock) {
+                generateCaptcha();
+            }
+        }
+
+        // Function to extract base group name (e.g., "Arunika 1" -> "arunika")
+        function getGroupBase(kelompok) {
+            if (!kelompok) return "";
+            return kelompok.split(" ")[0].toLowerCase();
+        }
+
+        // Generate Gemini-styled distorted Captcha on Canvas
+        function generateCaptcha() {
+            const canvas = document.getElementById("captchaCanvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Random text generation (5 characters)
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            currentCaptcha = "";
+            for (let i = 0; i < 5; i++) {
+                currentCaptcha += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            
+            // Draw background lines (Campground style noise)
+            ctx.fillStyle = "#f4f9f5";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = 0; i < 5; i++) {
+                ctx.strokeStyle = `rgba(74, 160, 96, ${0.2 + Math.random() * 0.3})`;
+                ctx.lineWidth = 1 + Math.random() * 2;
+                ctx.beginPath();
+                ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
+                ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
+                ctx.stroke();
+            }
+            
+            // Draw captcha text with slight distortion and rotation
+            ctx.font = "bold 24px 'Outfit', sans-serif";
+            for (let i = 0; i < currentCaptcha.length; i++) {
+                ctx.save();
+                const x = 20 + i * 26;
+                const y = 32 + (Math.random() * 6 - 3);
+                const angle = (Math.random() * 0.4) - 0.2;
+                
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                
+                // Colors alternate between camp earth and pine green
+                ctx.fillStyle = i % 2 === 0 ? "#38804a" : "#8C6D58";
+                ctx.fillText(currentCaptcha[i], 0, 0);
+                
+                ctx.restore();
+            }
+        }
+
+        function handleSearch(event) {
+            event.preventDefault();
+            
+            const nisnInput = document.getElementById("nisn").value.trim();
+            const captchaInput = document.getElementById("captchaInput").value.trim().toUpperCase();
+            const errorBox = document.getElementById("errorBox");
+            const errorMessage = document.getElementById("errorMessage");
+            const resultContainer = document.getElementById("resultContainer");
+
+            // Hide previous results
+            errorBox.classList.add("hidden");
+            resultContainer.classList.add("hidden");
+
+            // Verify Captcha
+            if (captchaInput !== currentCaptcha) {
+                errorMessage.innerText = "Kode Captcha tidak valid. Silakan coba lagi.";
+                errorBox.classList.remove("hidden");
+                generateCaptcha();
+                document.getElementById("captchaInput").value = "";
+                return;
+            }
+
+            // Find student by NISN
+            const student = studentDatabase.find(s => s.nisn === nisnInput);
+
+            if (student) {
+                // Populate student details
+                document.getElementById("resNama").innerText = student.nama;
+                document.getElementById("resNisn").innerText = student.nisn;
+                document.getElementById("resKelas").innerText = student.kelas;
+
+                const baseGroup = getGroupBase(student.kelompok);
+                const resBadge = document.getElementById("resBadge");
+                const resultCard = document.getElementById("resultCard");
+
+                resBadge.innerText = `⛺ Kelompok ${student.kelompok}`;
+                
+                // Apply dynamic theme classes
+                resBadge.className = `px-4 py-2 rounded-2xl font-display font-extrabold text-sm sm:text-base shadow-md group-${baseGroup}`;
+                resultCard.className = `camp-card rounded-3xl p-6 sm:p-8 shadow-2xl border-4 transition-all duration-300 relative overflow-hidden group-border-${baseGroup}`;
+
+                // Populate members in the same group
+                const sameGroupMembers = studentDatabase.filter(s => s.kelompok === student.kelompok);
+                document.getElementById("sameGroupCount").innerText = sameGroupMembers.length;
+
+                const sameGroupList = document.getElementById("sameGroupList");
+                sameGroupList.innerHTML = sameGroupMembers.map(m => `
+                    <div class="flex items-center justify-between p-2 rounded-xl ${m.nisn === student.nisn ? 'bg-pastel-100 font-bold text-pastel-900 border border-pastel-300' : 'bg-slate-50 text-slate-700'}">
+                        <span class="truncate max-w-[200px] sm:max-w-[300px]">
+                            ${m.nama} ${m.nisn === student.nisn ? '<span class="text-[10px] bg-pastel-600 text-white px-2 py-0.5 rounded-full ml-1">Kamu</span>' : ''}
+                        </span>
+                        <span class="text-xs text-slate-500 font-mono">${m.kelas}</span>
+                    </div>
+                `).join('');
+
+                resultContainer.classList.remove("hidden");
+                resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                errorMessage.innerText = "Nomor NISN tidak terdaftar dalam database kelompok PjBL.";
+                errorBox.classList.remove("hidden");
+            }
+
+            // Refresh Captcha after attempt
+            generateCaptcha();
+            document.getElementById("captchaInput").value = "";
+        }
+
+        // Initialize timer and schedule check on page load
+        window.onload = function() {
+            checkScheduleAccess();
+            generateCaptcha();
+            setInterval(checkScheduleAccess, 1000);
+        };
+    </script>
+</body>
+</html>
