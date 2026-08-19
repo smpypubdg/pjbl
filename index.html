@@ -120,6 +120,7 @@
         .group-ghananta { background: linear-gradient(135deg, #52796F, #84A98C); color: #fff; }
         .group-hiranya { background: linear-gradient(135deg, #D4A373, #FAEDCD); color: #4A3B32; }
         .group-indivar { background: linear-gradient(135deg, #3A5A40, #588157); color: #fff; }
+        .group-jayananda { background: linear-gradient(135deg, #7C3AED, #A78BFA); color: #fff; }
 
         .group-border-arunika { border-color: #FF9F1C; }
         .group-border-bramanta { border-color: #2B2D42; }
@@ -130,6 +131,7 @@
         .group-border-ghananta { border-color: #52796F; }
         .group-border-hiranya { border-color: #D4A373; }
         .group-border-indivar { border-color: #3A5A40; }
+        .group-border-jayananda { border-color: #7C3AED; }
 
         @keyframes campfireBob {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
@@ -187,7 +189,7 @@
             </div>
         </header>
 
-        <!-- Locked / Countdown Notice Screen (Shown before Aug 21, 2026 08:00 WIB) -->
+        <!-- Locked / Countdown Notice Screen (Shown before Aug 21, 2026 07:00 WIB) -->
         <div id="lockNotice" class="hidden camp-card rounded-3xl p-6 sm:p-8 shadow-xl text-center space-y-5 border-2 border-amber-300 bg-amber-50/90">
             <div class="w-16 h-16 mx-auto rounded-full bg-amber-500/20 text-amber-700 flex items-center justify-center text-3xl animate-bounce">
                 <i class="fa-solid fa-lock"></i>
@@ -195,7 +197,7 @@
             <div>
                 <h2 class="font-display font-extrabold text-xl sm:text-2xl text-amber-900">Pengumuman Belum Dibuka</h2>
                 <p class="text-xs sm:text-sm text-amber-800 mt-1">
-                    Hasil pembagian kelompok akan dapat diakses pada <strong>21 Agustus 2026 pukul 08.00 WIB</strong>.
+                    Hasil pembagian kelompok akan dapat diakses pada <strong>21 Agustus 2026 pukul 07.00 WIB</strong>.
                 </p>
             </div>
 
@@ -380,154 +382,147 @@
         // Database Siswa SMP YPU Bandung
         const studentDatabase = [
             { nisn: "0136811241", nama: "Abiyan Akbar Caisar Nurfattah", kelas: "VII-B", kelompok: "Cakravarti 1" },
-            { nisn: "0125466311", nama: "Adi Wistara", kelas: "VIII-A", kelompok: "Arunika 1" },
-            { nisn: "3133096037", nama: "Aditya Asmawi Yana", kelas: "VIII-A", kelompok: "Ghananta 1" },
-            { nisn: "0114995116", nama: "Aditya Saputra", kelas: "IX-A", kelompok: "Bramanta 1" },
-            { nisn: "3127362455", nama: "Ahmad Maulana", kelas: "VII-A", kelompok: "Bramanta 1" },
-            { nisn: "3135478631", nama: "Aira Putri Maharani", kelas: "VII-A", kelompok: "Indivar 2" },
-            { nisn: "0143620940", nama: "Aisha Hanes Afitdaeni", kelas: "VII-B", kelompok: "Arunika 2" },
-            { nisn: "0119728730", nama: "Albiansyah Hidayat", kelas: "IX-A", kelompok: "Falana 1" },
+            { nisn: "0125466311", nama: "Adi Wistara", kelas: "VIII-A", kelompok: "Ghananta 1" },
+            { nisn: "3133096037", nama: "Aditya Asmawi Yana", kelas: "VIII-A", kelompok: "Bramanta 1" },
+            { nisn: "0114995116", nama: "Aditya Saputra", kelas: "IX-A", kelompok: "Cakravarti 1" },
+            { nisn: "3127362455", nama: "Ahmad Maulana", kelas: "VII-A", kelompok: "Hiranya 1" },
+            { nisn: "3135478631", nama: "Aira Putri Maharani", kelas: "VII-A", kelompok: "Cakravarti 2" },
+            { nisn: "0143620940", nama: "Aisha Hanes Afitdaeni", kelas: "VII-B", kelompok: "Dirandra 2" },
+            { nisn: "0119728730", nama: "Albiansyah Hidayat", kelas: "IX-A", kelompok: "Arunika 1" },
             { nisn: "0132495809", nama: "Aliya Febriyanti", kelas: "VIII-A", kelompok: "Elysia 2" },
             { nisn: "0112155652", nama: "Alsya Nazma Novita", kelas: "IX-B", kelompok: "Cakravarti 2" },
             { nisn: "3138286769", nama: "Angelica Putri", kelas: "VII-A", kelompok: "Bramanta 2" },
             { nisn: "0123887901", nama: "Anisa Putri Fauziah", kelas: "IX-B", kelompok: "Arunika 2" },
-            { nisn: "3137489511", nama: "Annisa Safaria Nur Jannah", kelas: "VII-B", kelompok: "Ghananta 2" },
-            { nisn: "3141045838", nama: "Apriliani", kelas: "VII-A", kelompok: "Indivar 2" },
-            { nisn: "0145166440", nama: "Aqila Maharani", kelas: "VII-B", kelompok: "Dirandra 2" },
-            { nisn: "0131559708", nama: "Aqilla Putri Oktavia", kelas: "VII-B", kelompok: "Elysia 2" },
-            { nisn: "3135596916", nama: "Aqiysya Bilqis Nur Agnetta", kelas: "VII-B", kelompok: "Bramanta 2" },
-            { nisn: "0132918381", nama: "Ardan Fauzy Pratama", kelas: "VII-B", kelompok: "Arunika 1" },
-            { nisn: "0121169140", nama: "Arif Aditya Latif", kelas: "IX-B", kelompok: "Ghananta 1" },
-            { nisn: "3128906202", nama: "Arina Rahmawati", kelas: "IX-A", kelompok: "Ghananta 2" },
+            { nisn: "3137489511", nama: "Annisa Safaria Nur Jannah", kelas: "VII-B", kelompok: "Arunika 2" },
+            { nisn: "3141045838", nama: "Apriliani", kelas: "VII-A", kelompok: "Cakravarti 2" },
+            { nisn: "0145166440", nama: "Aqila Maharani", kelas: "VII-B", kelompok: "Falana 2" },
+            { nisn: "0131559708", nama: "Aqilla Putri Oktavia", kelas: "VII-B", kelompok: "Indivar 2" },
+            { nisn: "3135596916", nama: "Aqiysya Bilqis Nur Agnetta", kelas: "VII-B", kelompok: "Falana 2" },
+            { nisn: "0132918381", nama: "Ardan Fauzy Pratama", kelas: "VII-B", kelompok: "Hiranya 1" },
+            { nisn: "0121169140", nama: "Arif Aditya Latif", kelas: "IX-B", kelompok: "Bramanta 1" },
+            { nisn: "3128906202", nama: "Arina Rahmawati", kelas: "IX-A", kelompok: "Hiranya 2" },
             { nisn: "0112612575", nama: "Arya Nugraha", kelas: "IX-B", kelompok: "Elysia 1" },
-            { nisn: "0112002141", nama: "Aryanti Dwi Anggraeni", kelas: "IX-A", kelompok: "Arunika 2" },
-            { nisn: "3131852458", nama: "Aska", kelas: "VII-B", kelompok: "Elysia 1" },
-            { nisn: "0158800726", nama: "Asri Tri Wahyuni", kelas: "VII-B", kelompok: "Ghananta 2" },
+            { nisn: "0112002141", nama: "Aryanti Dwi Anggraeni", kelas: "IX-A", kelompok: "Bramanta 2" },
+            { nisn: "3131852458", nama: "Aska", kelas: "VII-B", kelompok: "Dirandra 1" },
+            { nisn: "0158800726", nama: "Asri Tri Wahyuni", kelas: "VII-B", kelompok: "Bramanta 2" },
             { nisn: "3131859788", nama: "Ayu Aulia Shinta", kelas: "VIII-A", kelompok: "Dirandra 2" },
-            { nisn: "0159096713", nama: "Azahra Tri Lestari", kelas: "VII-A", kelompok: "Hiranya 2" },
-            { nisn: "0136214394", nama: "Azda Ananda Khoerunnisa", kelas: "VII-A", kelompok: "Cakravarti 2" },
-            { nisn: "0138600073", nama: "Azka Aldric Wiguna", kelas: "VII-A", kelompok: "Hiranya 1" },
-            { nisn: "0111637228", nama: "Berlian Bushaynah Putri Kurman", kelas: "IX-B", kelompok: "Bramanta 2" },
-            { nisn: "0133620098", nama: "Brayen Aditya Pratama", kelas: "VIII-A", kelompok: "Falana 1" },
-            { nisn: "0113857984", nama: "Cahaya Ananda Tri Evita", kelas: "IX-B", kelompok: "Ghananta 2" },
+            { nisn: "0159096713", nama: "Azahra Tri Lestari", kelas: "VII-A", kelompok: "Indivar 2" },
+            { nisn: "0136214394", nama: "Azda Ananda Khoerunnisa", kelas: "VII-A", kelompok: "Dirandra 2" },
+            { nisn: "0138600073", nama: "Azka Aldric Wiguna", kelas: "VII-A", kelompok: "Jayananda 1" },
+            { nisn: "0111637228", nama: "Berlian Bushaynah Putri K.", kelas: "IX-B", kelompok: "Jayananda 2" },
+            { nisn: "0133620098", nama: "Brayen Aditya Pratama", kelas: "VIII-A", kelompok: "Arunika 1" },
+            { nisn: "0113857984", nama: "Cahaya Ananda Tri Evita", kelas: "IX-B", kelompok: "Hiranya 2" },
             { nisn: "3136675907", nama: "Defa Raffiandra Ginanjar", kelas: "VII-A", kelompok: "Dirandra 1" },
             { nisn: "0115264441", nama: "Delia Nur Azizah", kelas: "IX-B", kelompok: "Dirandra 2" },
-            { nisn: "0118095315", nama: "Destri Zaumi Ananda", kelas: "IX-A", kelompok: "Elysia 2" },
-            { nisn: "3116846258", nama: "Dexel Gabriel", kelas: "VIII-A", kelompok: "Hiranya 1" },
-            { nisn: "3125473926", nama: "Dezhar Zhibral Idris", kelas: "VIII-A", kelompok: "Bramanta 1" },
+            { nisn: "0118095315", nama: "Destri Zaumi Ananda", kelas: "IX-A", kelompok: "Indivar 2" },
+            { nisn: "3116846258", nama: "Dexel Gabriel", kelas: "VIII-A", kelompok: "Jayananda 1" },
+            { nisn: "3125473926", nama: "Dezhar Zhibral Idris", kelas: "VIII-A", kelompok: "Falana 1" },
             { nisn: "3137592830", nama: "Dhika Pratama", kelas: "VII-A", kelompok: "Cakravarti 1" },
             { nisn: "0115274757", nama: "Didan Khoirul Ramadhan", kelas: "IX-B", kelompok: "Dirandra 1" },
-            { nisn: "0123192390", nama: "Dika Arjun Saputra", kelas: "IX-A", kelompok: "Elysia 1" },
-            { nisn: "0123456789", nama: "Dika Hermawan", kelas: "VII-B", kelompok: "Bramanta 1" },
+            { nisn: "0123192390", nama: "Dika Arjun Saputra", kelas: "IX-A", kelompok: "Jayananda 1" },
+            { nisn: "0123456789", nama: "Dika Hermawan", kelas: "VII-B", kelompok: "Ghananta 1" },
             { nisn: "3125116540", nama: "Elang Surya Prasetya", kelas: "VIII-A", kelompok: "Cakravarti 1" },
             { nisn: "3132949617", nama: "Fanny Anggraeny", kelas: "VIII-A", kelompok: "Falana 2" },
-            { nisn: "0137312064", nama: "Farid Alfa Rizky", kelas: "VII-A", kelompok: "Falana 1" },
+            { nisn: "0137312064", nama: "Farid Alfa Rizky", kelas: "VII-A", kelompok: "Arunika 1" },
             { nisn: "3136271475", nama: "Fatir Muhammad Azka", kelas: "VII-A", kelompok: "Indivar 1" },
             { nisn: "3132407335", nama: "Fauzan Ciryll Ibrahim", kelas: "VIII-A", kelompok: "Elysia 1" },
             { nisn: "0123538313", nama: "Fawaz Ghaly Mughist Mukhlis", kelas: "IX-B", kelompok: "Indivar 1" },
             { nisn: "0125394094", nama: "Felice Andini Gumilar", kelas: "VIII-A", kelompok: "Bramanta 2" },
             { nisn: "0133043995", nama: "Fika Friciliani", kelas: "VIII-A", kelompok: "Hiranya 2" },
-            { nisn: "3137605649", nama: "Gabriel Catur Purnama", kelas: "VII-A", kelompok: "Arunika 1" },
-            { nisn: "0114900706", nama: "Ibams Arsyalo", kelas: "IX-B", kelompok: "Falana 1" },
+            { nisn: "3137605649", nama: "Gabriel Catur Purnama", kelas: "VII-A", kelompok: "Falana 1" },
+            { nisn: "0114900706", nama: "Ibams Arsyalo", kelas: "IX-B", kelompok: "Arunika 1" },
             { nisn: "0118289347", nama: "Ilyas Zaki", kelas: "IX-A", kelompok: "Dirandra 1" },
-            { nisn: "0124010765", nama: "Intan Kharisma", kelas: "VII-B", kelompok: "Elysia 2" },
+            { nisn: "0124010765", nama: "Intan Kharisma", kelas: "VII-B", kelompok: "Arunika 2" },
             { nisn: "3121385931", nama: "Ismail Dwi Andhika", kelas: "VIII-A", kelompok: "Indivar 1" },
             { nisn: "0114517000", nama: "Johan Permana", kelas: "IX-B", kelompok: "Indivar 1" },
-            { nisn: "3132669507", nama: "Kania Aiysah", kelas: "IX-B", kelompok: "Hiranya 2" },
-            { nisn: "0157242889", nama: "Kanzza Dwi Lestari", kelas: "VII-A", kelompok: "Arunika 2" },
+            { nisn: "3132669507", nama: "Kania Aiysah", kelas: "IX-B", kelompok: "Jayananda 2" },
+            { nisn: "0157242889", nama: "Kanzza Dwi Lestari", kelas: "VII-A", kelompok: "Hiranya 2" },
             { nisn: "0115949335", nama: "Kartika Susandi", kelas: "IX-B", kelompok: "Indivar 2" },
-            { nisn: "0117628467", nama: "Keyla Amora Reppie", kelas: "IX-A", kelompok: "Falana 2" },
-            { nisn: "0134674504", nama: "Khoerul Fahry Bashary", kelas: "VII-B", kelompok: "Ghananta 1" },
-            { nisn: "0125320779", nama: "Mei Syah Nugrah Amelia", kelas: "VIII-A", kelompok: "Arunika 2" },
-            { nisn: "0112416852", nama: "Milzan Ibrahim Movic", kelas: "IX-A", kelompok: "Arunika 1" },
-            { nisn: "0127258464", nama: "Mira Nurfadilah", kelas: "IX-A", kelompok: "Dirandra 2" },
-            { nisn: "0111459270", nama: "Muhamad Farhan Algivari", kelas: "VIII-A", kelompok: "Dirandra 1" },
-            { nisn: "3123969901", nama: "Muhamad Najran Saputra", kelas: "VIII-A", kelompok: "Indivar 1" },
-            { nisn: "0128612635", nama: "Muhamad Najrin Saputra", kelas: "VIII-A", kelompok: "Dirandra 1" },
-            { nisn: "0116530599", nama: "Muhamad Noval Ardian", kelas: "IX-B", kelompok: "Hiranya 1" },
-            { nisn: "3101509727", nama: "Muhammad Arya Duta Wijaya", kelas: "IX-A", kelompok: "Bramanta 1" },
-            { nisn: "3137506205", nama: "Muhammad Bilal Maulana", kelas: "VII-B", kelompok: "Hiranya 1" },
+            { nisn: "0117628467", nama: "Keyla Amora Reppie", kelas: "IX-A", kelompok: "Ghananta 2" },
+            { nisn: "0134674504", nama: "Khoerul Fahry Bashary", kelas: "VII-B", kelompok: "Bramanta 1" },
+            { nisn: "0125320779", nama: "M. Arya Duta Wijaya", kelas: "VIII-A", kelompok: "Falana 1" },
+            { nisn: "0112416852", nama: "Mei Syah Nugrah Amelia", kelas: "IX-A", kelompok: "Arunika 2" },
+            { nisn: "0127258464", nama: "Milzan Ibrahim Movic", kelas: "IX-A", kelompok: "Ghananta 1" },
+            { nisn: "0111459270", nama: "Mira Nurfadilah", kelas: "VIII-A", kelompok: "Cakravarti 2" },
+            { nisn: "3123969901", nama: "Muhamad Farhan Algivari", kelas: "VIII-A", kelompok: "Dirandra 1" },
+            { nisn: "0128612635", nama: "Muhamad Najran Saputra", kelas: "VIII-A", kelompok: "Indivar 1" },
+            { nisn: "0116530599", nama: "Muhamad Najrin Saputra", kelas: "IX-B", kelompok: "Hiranya 1" },
+            { nisn: "3101509727", nama: "Muhamad Noval Ardian", kelas: "IX-A", kelompok: "Jayananda 1" },
+            { nisn: "3137506205", nama: "Muhammad Bilal Maulana", kelas: "VII-B", kelompok: "Jayananda 1" },
             { nisn: "0113088822", nama: "Muhammad Dandi", kelas: "IX-A", kelompok: "Cakravarti 1" },
-            { nisn: "0138481669", nama: "Muhammad Iqbal Nur Hafizh", kelas: "VII-B", kelompok: "Dirandra 1" },
-            { nisn: "0137186666", nama: "Nakeila Syakirah Zahra", kelas: "VII-A", kelompok: "Hiranya 2" },
-            { nisn: "0111806151", nama: "Nasya Nur Afni", kelas: "IX-A", kelompok: "Elysia 2" },
+            { nisn: "0138481669", nama: "Muhammad Iqbal Nur Hafizh", kelas: "VII-B", kelompok: "Elysia 1" },
+            { nisn: "0137186666", nama: "Nakeila Syakirah Zahra", kelas: "VII-A", kelompok: "Elysia 2" },
+            { nisn: "0111806151", nama: "Nasya Nur Afni", kelas: "IX-A", kelompok: "Ghananta 2" },
             { nisn: "0114722645", nama: "Naurra Fadhilla Idris", kelas: "IX-A", kelompok: "Indivar 2" },
-            { nisn: "3103510872", nama: "Naysyira Nurhadiani", kelas: "IX-B", kelompok: "Bramanta 2" },
+            { nisn: "3103510872", nama: "Naysyira Nurhadiani", kelas: "IX-B", kelompok: "Arunika 2" },
             { nisn: "3114964107", nama: "Nicholas Novicky Sandy", kelas: "IX-A", kelompok: "Hiranya 1" },
-            { nisn: "0119267611", nama: "Nizam Muhamad Rozak Fadilah", kelas: "IX-B", kelompok: "Cakravarti 1" },
-            { nisn: "0123175730", nama: "Novandra Raihan Putra", kelas: "VIII-A", kelompok: "Hiranya 1" },
+            { nisn: "0119267611", nama: "Nizam M. Rozak Fadilah", kelas: "IX-B", kelompok: "Hiranya 1" },
+            { nisn: "0123175730", nama: "Novandra Raihan Putra", kelas: "VIII-A", kelompok: "Jayananda 1" },
             { nisn: "0118034774", nama: "Novia Angelia", kelas: "IX-B", kelompok: "Ghananta 2" },
             { nisn: "0101987551", nama: "Nurhalimah", kelas: "IX-A", kelompok: "Dirandra 2" },
-            { nisn: "0136673432", nama: "Prama Pramuadji Sidik", kelas: "VII-B", kelompok: "Falana 1" },
-            { nisn: "0116790973", nama: "Princess Anindya Purnama", kelas: "IX-B", kelompok: "Cakravarti 2" },
-            { nisn: "0137397437", nama: "Putri Suci Lestari", kelas: "VII-A", kelompok: "Falana 2" },
-            { nisn: "0145993897", nama: "Rani Aprilyanti", kelas: "VII-A", kelompok: "Cakravarti 2" },
-            { nisn: "0114810756", nama: "Rava Aprilian", kelas: "VIII-A", kelompok: "Falana 1" },
-            { nisn: "3132295076", nama: "Rayyan Ziqri", kelas: "VII-B", kelompok: "Bramanta 1" },
-            { nisn: "3131560963", nama: "Reski Ditiya Putra", kelas: "VII-A", kelompok: "Arunika 1" },
-            { nisn: "0147641986", nama: "Reva Lestari", kelas: "VII-B", kelompok: "Dirandra 2" },
-            { nisn: "0124265851", nama: "Rifqy Rivanka Faisal", kelas: "IX-A", kelompok: "Arunika 1" },
+            { nisn: "0136673432", nama: "Prama Pramuadji Sidik", kelas: "VII-B", kelompok: "Arunika 1" },
+            { nisn: "0116790973", nama: "Princess Anindya Purnama", kelas: "IX-B", kelompok: "Dirandra 2" },
+            { nisn: "0137397437", nama: "Putri Suci Lestari", kelas: "VII-A", kelompok: "Ghananta 2" },
+            { nisn: "0145993897", nama: "Rani Aprilyanti", kelas: "VII-A", kelompok: "Ghananta 2" },
+            { nisn: "0114810756", nama: "Rava Aprilian", kelas: "VIII-A", kelompok: "Arunika 1" },
+            { nisn: "3132295076", nama: "Rayyan Ziqri", kelas: "VII-B", kelompok: "Falana 1" },
+            { nisn: "3131560963", nama: "Reski Ditiya Putra", kelas: "VII-A", kelompok: "Ghananta 1" },
+            { nisn: "0147641986", nama: "Reva Lestari", kelas: "VII-B", kelompok: "Hiranya 2" },
+            { nisn: "0124265851", nama: "Rifqy Rivanka Faisal", kelas: "IX-A", kelompok: "Ghananta 1" },
             { nisn: "3124013751", nama: "Rivaldhy Ramadhan Putra", kelas: "VIII-A", kelompok: "Elysia 1" },
-            { nisn: "3129186425", nama: "Rizha Putra Pratama", kelas: "VIII-A", kelompok: "Ghananta 1" },
-            { nisn: "0152478643", nama: "Rizqiya Azila Putri", kelas: "VII-B", kelompok: "Cakravarti 2" },
-            { nisn: "0124002871", nama: "Rizqy Avrilian Nugraha", kelas: "IX-A", kelompok: "Ghananta 1" },
+            { nisn: "3129186425", nama: "Rizha Putra Pratama", kelas: "VIII-A", kelompok: "Bramanta 1" },
+            { nisn: "0152478643", nama: "Rizqiya Azila Putri", kelas: "VII-B", kelompok: "Elysia 2" },
+            { nisn: "0124002871", nama: "Rizqy Avrilian Nugraha", kelas: "IX-A", kelompok: "Falana 1" },
             { nisn: "3121091176", nama: "Roro Defara Rohmania Hasyari", kelas: "VIII-A", kelompok: "Cakravarti 2" },
             { nisn: "0143171413", nama: "Rustandi Dzulkarnaen", kelas: "VII-B", kelompok: "Indivar 1" },
             { nisn: "0112890554", nama: "Safa Mutiara Safira", kelas: "IX-B", kelompok: "Falana 2" },
-            { nisn: "0102614101", nama: "Safa Putri Maharani", kelas: "IX-A", kelompok: "Hiranya 2" },
-            { nisn: "3122533819", nama: "Safengi Listiana Suhada", kelas: "VIII-A", kelompok: "Ghananta 2" },
+            { nisn: "0102614101", nama: "Safa Putri Maharani", kelas: "IX-A", kelompok: "Elysia 2" },
+            { nisn: "3122533819", nama: "Safengi Listiana Suhada", kelas: "VIII-A", kelompok: "Jayananda 2" },
             { nisn: "0113051255", nama: "Salsabila Azahra", kelas: "IX-B", kelompok: "Elysia 2" },
             { nisn: "0142979667", nama: "Satria Ramadhani", kelas: "VII-A", kelompok: "Elysia 1" },
-            { nisn: "0115628758", nama: "Sintia Septiani", kelas: "IX-B", kelompok: "Arunika 2" },
-            { nisn: "0116598890", nama: "Siti Nurlela", kelas: "VIII-A", kelompok: "Indivar 2" },
+            { nisn: "0115628758", nama: "Sintia Septiani", kelas: "IX-B", kelompok: "Jayananda 2" },
+            { nisn: "0116598890", nama: "Siti Nurlela", kelas: "VIII-A", kelompok: "Ghananta 2" },
             { nisn: "0114020693", nama: "Suci Fatharani Putri", kelas: "IX-A", kelompok: "Bramanta 2" },
-            { nisn: "0148338065", nama: "Sultan November Anugrah Putra", kelas: "VII-A", kelompok: "Ghananta 1" },
-            { nisn: "3133503952", nama: "Syaqilah Roffi Yulianti", kelas: "VII-A", kelompok: "Falana 2" },
+            { nisn: "0148338065", nama: "Sultan November A.P.", kelas: "VII-A", kelompok: "Bramanta 1" },
+            { nisn: "3133503952", nama: "Syaqilah Roffi Yulianti", kelas: "VII-A", kelompok: "Jayananda 2" },
             { nisn: "0117248663", nama: "Vera Indah Lestari", kelas: "IX-A", kelompok: "Hiranya 2" },
             { nisn: "0111012417", nama: "Violina Angel", kelas: "IX-B", kelompok: "Falana 2" }
         ];
 
-        // Target Release Date: 21 August 2026, 08:00:00 WIB (UTC+7)
-        const RELEASE_DATE = new Date("2026-08-21T08:00:00+07:00");
-        let bypassLock = false;
+        // Schedule Lock - Released on Aug 21, 2026 at 07:00 WIB
+        const RELEASE_DATE = new Date("2026-08-21T07:00:00+07:00");
         let currentCaptcha = "";
 
         // Check if access is currently allowed or locked
         function checkScheduleAccess() {
-            const now = new Date();
-            const timeDiff = RELEASE_DATE - now;
-
             const lockNotice = document.getElementById("lockNotice");
             const mainSearchArea = document.getElementById("mainSearchArea");
+            const now = new Date();
 
-            if (timeDiff > 0 && !bypassLock) {
-                // Show countdown screen & hide search area
-                lockNotice.classList.remove("hidden");
-                mainSearchArea.classList.add("hidden");
+            if (now < RELEASE_DATE) {
+                // Show countdown lock screen, hide main search area
+                if (lockNotice) lockNotice.classList.remove("hidden");
+                if (mainSearchArea) mainSearchArea.classList.add("hidden");
 
-                // Calculate remaining time
-                const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+                const diff = RELEASE_DATE - now;
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-                document.getElementById("cdDays").innerText = String(days).padStart(2, '0');
-                document.getElementById("cdHours").innerText = String(hours).padStart(2, '0');
-                document.getElementById("cdMinutes").innerText = String(minutes).padStart(2, '0');
-                document.getElementById("cdSeconds").innerText = String(seconds).padStart(2, '0');
+                const cdDays = document.getElementById("cdDays");
+                const cdHours = document.getElementById("cdHours");
+                const cdMinutes = document.getElementById("cdMinutes");
+                const cdSeconds = document.getElementById("cdSeconds");
+
+                if (cdDays) cdDays.innerText = String(days).padStart(2, '0');
+                if (cdHours) cdHours.innerText = String(hours).padStart(2, '0');
+                if (cdMinutes) cdMinutes.innerText = String(minutes).padStart(2, '0');
+                if (cdSeconds) cdSeconds.innerText = String(seconds).padStart(2, '0');
             } else {
-                // Unlock search area
-                lockNotice.classList.add("hidden");
-                mainSearchArea.classList.remove("hidden");
-            }
-        }
-
-        // Toggle bypass lock for preview/testing by committee
-        function toggleBypassLock() {
-            bypassLock = !bypassLock;
-            checkScheduleAccess();
-            if (bypassLock) {
-                generateCaptcha();
+                // Time reached, unlock announcement
+                if (lockNotice) lockNotice.classList.add("hidden");
+                if (mainSearchArea) mainSearchArea.classList.remove("hidden");
             }
         }
 
